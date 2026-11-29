@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/Rocioagustina/aplicaciones-hibridas#readme",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.3.0"
   }
 }
