@@ -1,11 +1,13 @@
-import express from 'express';
+import express from "express";
+import ConcertController from "../controllers/concertController.js";
 
 const router = express.Router();
+const controller = new ConcertController();
 
-router.get('/', (req, res) => {});
-router.get('/:id', (req, res) => {});
-router.post('/', (req, res) => {});
-router.put('/:id', (req, res) => {});
-router.delete('/:id', (req, res) => {});
+router.get("/", controller.getAll);
+router.get("/:id", controller.getById);
+router.post("/", controller.create);
+router.put("/:id", controller.update);
+router.delete("/:id", controller.delete);
 
 export default router;
