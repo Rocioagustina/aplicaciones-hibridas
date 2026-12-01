@@ -1,4 +1,11 @@
+body {
+  background-color: #f5f4f8;
+  color: #29243d;
+}
+
 header {
+  background-color: #29243d;
+  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,10 +16,28 @@ main {
   min-height: 70vh;
 }
 
+main h3 {
+  font-size: 20px;
+}
+
+main li {
+  margin-bottom: 10px;
+}
+
+main a {
+  color: #7952b3;
+}
+
 footer {
+  background-color: #29243d;
+  color: white;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 15vh;
+}
+
+footer p {
+  margin: 5px;
 }
