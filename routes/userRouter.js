@@ -1,11 +1,11 @@
 import express from 'express';
+import {getUsers, getUserById, postUser, deleteUser} from '../controllers/userController.js'
 
 const router = express.Router();
 
-router.get('/', (req, res) => {});
-router.get('/:id', (req, res) => {});
-router.post('/', (req, res) => {});
-router.put('/:id', (req, res) => {});
-router.delete('/:id', (req, res) => {});
+router.get('/', getUsers);
+router.get('/:id', getUserById);
+router.post('/', postUser);
+router.delete('/:id', deleteUser);
 
 export default router;

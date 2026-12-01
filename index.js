@@ -1,5 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import routerAPI from './routes/index.js';
 
 
 dotenv.config();
@@ -16,7 +17,12 @@ app.get('/', (request, response) => {
     response.send('Hola Express.js');
 })
 
-app.listen(port, () => {
+routerAPI(app);
+
+app.listen(port, (error) => {
+    if (error) {
+        console.error('Error al iniciar el servidor:', error.message);
+        return;
+    }
     console.log(`Servidor Web en el Puerto ${port}`);
-    //ctrl c detenemos el proceso
 })
