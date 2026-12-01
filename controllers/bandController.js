@@ -1,59 +1,130 @@
-import Bands from "../models/Bands.js";
+import Band from "../models/Bands.js";
 
-const gestor = new Bands();
+class BandController {
+    async getAll( req, res ) {
+        try {
+            const { name, genre, country } = req.query;
+            const filter = {};
 
-const getBands = (req, res) => {
-    const data = gestor.getBands();
-    res.json( {message: 'success', data: data });
-};
+            if( name ){
+                filter.name = name;
+            }
+            if( genre ){
+                filter.genre = genre;
+            }
+            if( country ){
+                filter.country = country;
+            }
 
-const getBandById = (req, res) => {
-    const {id} = req.params;
-    const band = gestor.getBandsById(id);
-    if(!band){
-        res.status(404).json({ message: 'Not Found', data: {}});
-        return;
+            const bands = await Band.find(filter).sort( { name: 1 } );  
+
+            res.json({
+                message: 'success',
+                data: bands
+            })
+
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({
+                message: 'Error al obtener las bandas'
+            })
+        }
     }
-    res.status(200).json( {message: 'success', data: band });
-};
+    async getById( req, res ) {
+        try {
+            const id = req.params.id;
 
-const postBand = (req, res) => {
-    const {body} = req;
-    const {name, genre, country} = body;
+            const band = await Band.findById(id);
 
-    if(!name || !genre || !country){
-        return res.status(403).send('Faltan parametros obligatorios');
+            if( !band){
+                return res.status(404).json({
+                    message: 'Banda no encontrada',
+                    data: {}
+                })
+            }
+            res.json({
+                message: 'success',
+                data: band
+            })
+
+        } catch (error) {
+            console.log(error)
+            res.status(500).json({
+                message: 'Error al obtener la banda'
+            })
+        }
     }
+    async create(req, res) {
+        try {
+            const { name, genre, country } = req.body;
+            const band = await Band.create({
+                name, genre, country
+            })
 
-    console.log( name, genre, country);
-    const id = gestor.addBands({
-        name,
-        genre,
-        country
-    })
-    res.send(` Banda Registrada con el id ${id}`);
-};
+            res.status(201).json({
+                message: 'success',
+                data: band
+            })
 
-const putBand = (req, res) => {
-    const {id} = req.params;
-    const {body} = req;
-    const band = gestor.updateBands(id, body);
-    if( band == 'Not Found'){
-        res.status(404).json({ message: 'Not Found', data: {}});
-        return;
+        } catch (error) {
+            res.status(500).json({
+                message: error.message
+            })
+        }
     }
-    res.status(200).json( {message: 'success', data: band });
-};
+    async update(req, res) {
+        try {
+            const id = req.params.id;
+            const { name, genre, country } = req.body;
 
-const deleteBand = (req, res) => {
-    const {id} = req.params;
-    const status = gestor.deleteBandsById(id);
+            if( !name || !genre || !country ){
+                return res.status(403).send('Faltan parametros obligatorios');
+            }
 
-    if(status == 'Not Found'){
-        res.status(404).json({ message: 'Not Found', data: {}});
-        return;
+            const band = await Band.findByIdAndUpdate(
+                id,
+                { name, genre, country },
+                { returnDocument: 'after', runValidators: true }
+            )
+
+            if( !band){
+                return res.status(404).json({
+                    message: 'Banda no encontrada'
+                })
+            }
+
+            res.json({
+                message:'success',
+                data: band
+            })
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({
+                message: 'Error al actualizar la banda'
+            })
+        }
     }
-    res.status(200).json( {message: 'success', data: {} });
-};
+    async delete(req, res) {
+        try {
+            const id = req.params.id;
 
-export {getBands, getBandById, postBand, putBand, deleteBand};
+            const bands = await Band.findByIdAndDelete(id);
+
+            if( !bands){
+                return res.status(404).json({
+                    message: 'Banda no encontrada'
+                })
+            }
+
+            res.json({
+                message:'success'
+            })
+        } catch (error) {
+            res.status(500).json({
+                message: 'Error al eliminar la banda'
+            })
+        }
+    }
+}
+
+export default BandController

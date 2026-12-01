@@ -1,12 +1,13 @@
-import express from 'express';
-import {getBands, getBandById, postBand, putBand, deleteBand } from '../controllers/bandController.js';
+import { Router } from 'express'
+import BandController from '../controllers/bandController.js'
 
-const router = express.Router();
+const router = Router();
+const controller = new BandController();
 
-router.get('/', getBands);
-router.get('/:id', getBandById);
-router.post('/', postBand);
-router.put('/:id', putBand);
-router.delete('/:id', deleteBand);
+router.get('/',       controller.getAll);
+router.get('/:id',    controller.getById);
+router.post('/',      controller.create);
+router.put('/:id',    controller.update);
+router.delete('/:id', controller.delete);
 
-export default router;
+export default router
