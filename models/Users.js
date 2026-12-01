@@ -6,6 +6,7 @@ class Users {
         this.path = './data/users.json';
         this.loadUsers();
     }
+
     addUser(user){
         if( !user.name || !user.email || !user.password){
             console.log( 'Faltan parametros obligatorios');
@@ -18,13 +19,16 @@ class Users {
         this.saveUsers();
         return user.id;
     }
+
     getUsers(){
         return this.users;
     }
+
     getUserById(id){
         const user = this.users.find( u => u.id === id);
         return user;
     }
+
     updateUser(id, user){
         const index = this.users.findIndex( u => u.id === id);
         if( index == -1){
@@ -44,6 +48,7 @@ class Users {
 
         this.saveUsers()
     }
+
     deleteUserById(id){
         const index = this.users.findIndex( u => u.id === id);
         if( index == -1){
@@ -53,18 +58,20 @@ class Users {
         this.saveUsers();
         return 'ok';
     }
+
     async saveUsers(){
         const data = JSON.stringify(  this.users, null, 2 );
         await fs.writeFile (this.path, data, 'utf-8');
     }
+    
     async loadUsers(){
-/*         if( ! fs.existsSync( this.path) ){
-            this.users = [];
-            return;
-        } */
-        const data = await fs.readFile(this.path, { encoding: 'utf8' })
+    try {
+        const data = await fs.readFile(this.path, { encoding: 'utf8' });
         this.users = JSON.parse( data );
+    } catch (error) {
+        this.users = [];
     }
+}
 }
 
 export default Users;
