@@ -8,25 +8,40 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <h1>API Conciertos</h1>
+    <header class="hero">
+      <div class="container">
+        <p class="hero-tag">API REST · Node.js · Express · MongoDB</p>
+        <h1>API Conciertos 🎸</h1>
+        <p class="hero-text">Agenda de recitales: consultá y gestioná bandas y sus conciertos.</p>
+      </div>
     </header>
 
     <main class="container py-5">
-      <h2>Agenda de conciertos</h2>
-      <p>API REST para consultar y gestionar conciertos y bandas.</p>
-
-      <h3 class="mt-4">Endpoints disponibles</h3>
-
-      <ul>
-        <li><a href="/api/concerts">Listado de conciertos</a></li>
-        <li><a href="/api/bands">Listado de bandas</a></li>
-        <li><a href="/api/users">Listado de usuarios</a></li>
-      </ul>
+      <h2 class="section-title">Recursos</h2>
+      <div class="resources">
+        <a href="/api/bands" class="resource-card">
+          <span class="resource-icon">🎤</span>
+          <h3>Bandas</h3>
+          <p>Listado de bandas con su género y país.</p>
+          <code>/api/bands</code>
+        </a>
+        <a href="/api/concerts" class="resource-card">
+          <span class="resource-icon">🎟️</span>
+          <h3>Conciertos</h3>
+          <p>Fechas, lugares y precios, con los datos de cada banda.</p>
+          <code>/api/concerts</code>
+        </a>
+        <a href="/api/users" class="resource-card">
+          <span class="resource-icon">👤</span>
+          <h3>Usuarios</h3>
+          <p>Usuarios registrados con contraseña encriptada.</p>
+          <code>/api/users</code>
+        </a>
+      </div>
     </main>
 
     <footer>
-      <p>Rocío Jiménez - Florencia Quintana</p>
+      <p class="footer-names">Rocío Jiménez - Florencia Quintana</p>
       <p>Aplicaciones Híbridas | Jonathan Cruz | DWN4AV</p>
     </footer>
   </body>

@@ -1,4 +1,5 @@
 import Band from "../models/Bands.js";
+import Concert from "../models/Concerts.js";  
 
 class BandController {
     async getAll( req, res ) {
@@ -16,7 +17,8 @@ class BandController {
                 filter.country = country;
             }
 
-            const bands = await Band.find(filter).sort( { name: 1 } );  
+            const bands = await Band.find(filter)
+                                            .sort( { name: 1 } );
 
             res.json({
                 message: 'success',
@@ -104,9 +106,41 @@ class BandController {
             })
         }
     }
+    async getConcertsByBand(req, res) {
+        try {
+            const id = req.params.id;
+            const city = req.query.city;
+            const filter = { band: id };
+
+            if( city ){
+                filter.city = city;
+            }
+
+            const concerts = await Concert
+                                    .find(filter)
+                                    .sort( { date: 1 } )   
+                                    .populate('band');
+
+            res.json({
+                message: 'success',
+                data: concerts
+            })
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({
+                message: 'Error al obtener los conciertos'
+            })
+        }
+    }
     async delete(req, res) {
         try {
             const id = req.params.id;
+            const concerts = await Concert.find({ band: id });
+            if( concerts.length > 0){
+                return res.status(400).json({
+                    message: 'No es posible eliminar una banda con conciertos'
+                })
+            }
 
             const bands = await Band.findByIdAndDelete(id);
 
