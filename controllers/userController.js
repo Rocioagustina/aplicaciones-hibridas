@@ -1,50 +1,73 @@
-import Users from "../models/Users.js";
 import bcrypt from 'bcrypt';
+import Users from "../models/userModel.js";
 
-const gestor = new Users();
-
-const getUsers = (req, res) => {
-    const data = gestor.getUsers();
-    res.json({message: 'success', data: data});
+const getUsers = async (req, res) => {
+    const data = await Users.find();
+    res.json( {message: 'success', data: data });
 };
 
-const getUserById = (req, res) => {
-    const {id} = req.params;
-    const user = gestor.getUserById(id);
-    if(!user){
-        res.status(404).json({message: 'Not Found', data: {}});
+const getUserById = async (req, res) => {
+    const { id } = req.params;
+    const user = await Users.findById(id);
+    if( !user){
+        res.status(404).json({ message: 'Not Found', data: {}});
         return;
     }
-    res.status(200).json({message: 'success', data:user});
+    res.status(200).json( {message: 'success', data: user });
 };
 
-const postUser = async(req, res) => {
-    const {body} = req;
-    const {name, email, password} = body;
+const postUser = async (req, res) => {
+    const { body } = req;
+    const { name, email, password} = body;
 
-    if(!name || !email || !password) {
-        return res.status(403).send ('Faltan parametros obligatorios');
+    if( !name || !email || !password){
+        return res.status(403).send('Faltan Parametros Obligatorios');
     }
 
-    const passwordHash = await bcrypt.hash (password, 10);
-    const id = gestor.addUser({
+    // Hasheamos la contraseña y esperamos
+    const passwordHash = await bcrypt.hash( password, 10);
+    const newUser = new Users({
         name,
         email,
-        password:passwordHash
-    })
-    
-    res.send(`Usuario registrado con el id ${id}`);
+        password: passwordHash
+    });
+
+    await newUser.save();
+    const id = newUser._id;
+    res.send(` Usuario Registrado con el ID ${id} `);
 };
 
-const deleteUser = (req, res) => {
-    const {id} = req.params;
-    const status = gestor.deleteUserById(id);
+const updateUserById = async ( req, res) => {
+    const { id } = req.params;
+    const { body } = req;
+    const { name, email, password} = body;
 
-    if(status == 'Not Found'){
-        res.status(404).json({message: 'Not Found', data: {}});
+    if( !name || !email || !password){
+        return res.status(403).send('Faltan Parametros Obligatorios');
+    }
+    const passwordHash = await bcrypt.hash( password, 10);
+
+    const data = {
+        name,
+        email,
+        password: passwordHash
+    }
+    const user = await Users.findByIdAndUpdate(id, data, { returnDocument: 'after' });
+    if( !user){
+        res.status(404).json({ message: 'Not Found', data: {}});
         return;
     }
-    res.status(200).json({message:'success', data: {}});
-}
+    res.status(200).json( {message: 'success', data: user });
+};
 
-export {getUsers, getUserById, postUser, deleteUser};
+const deleteUser = async (req, res) => {
+    const { id } = req.params;
+    const status = await Users.findByIdAndDelete( id);
+    if( !status){
+        res.status(404).json({ message: 'Not Found', data: {}});
+        return;
+    }
+    res.status(200).json( {message: 'success', data: {} });
+};
+
+export { getUsers, getUserById, postUser, updateUserById, deleteUser};

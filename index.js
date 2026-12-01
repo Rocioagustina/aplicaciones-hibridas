@@ -1,5 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import mongoose from 'mongoose';
 import { connectDB } from './config/db.js';
 import routerAPI from './routes/index.js';
 
@@ -14,6 +15,10 @@ app.use(express.static('public'));
 
 
 const port = process.env.PORT;
+const MONGODB_URI = process.env.MONGODB_URI;
+
+mongoose.connect(MONGODB_URI);
+
 connectDB();
 
 
