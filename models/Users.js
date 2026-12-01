@@ -9,7 +9,7 @@ class Users {
     addUser(user){
         if( !user.name || !user.email || !user.password){
             console.log( 'Faltan parametros obligatorios');
-            return
+            return;
         }
         const id = crypto.randomUUID();
         user.id = id;
