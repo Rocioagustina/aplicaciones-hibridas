@@ -1,25 +1,11 @@
-import express from "express";
-import dotenv from "dotenv";
-import { connectDB } from "./config/db.js";
-import routerAPI from "./routes/index.js";
+import userRouter from "./userRouter.js";
+import concertRouter from "./concertRouter.js";
+import bandRouter from "./bandRouter.js";
 
-dotenv.config();
+const routerAPI = (app) => {
+  app.use("/api/users", userRouter);
+  app.use("/api/concerts", concertRouter);
+  app.use("/api/bands", bandRouter);
+};
 
-const app = express();
-app.use(express.urlencoded());
-app.use(express.json());
-app.use(express.static("public"));
-
-const port = process.env.PORT;
-
-connectDB();
-
-routerAPI(app);
-
-app.listen(port, (error) => {
-  if (error) {
-    console.error("Error al iniciar el servidor:", error.message);
-    return;
-  }
-  console.log(`Servidor Web en el Puerto ${port}`);
-});
+export default routerAPI;
